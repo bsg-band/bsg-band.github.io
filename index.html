@@ -9,9 +9,9 @@
 <meta name="theme-color" content="#0a0c0f">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="BSG Band">
-<meta property="og:type" content="website"><meta property="og:url" content="https://bsg-band.github.io/"><meta property="og:image" content="https://bsg-band.github.io/icono-512.png"><meta property="og:title" content="BSG Band"><meta property="og:description" content="Instala la app en tu celular.">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="pestana.png"><link rel="apple-touch-icon" href="icono-180.png">
+<meta property="og:type" content="website"><meta property="og:url" content="https://bsg-band.github.io/"><meta property="og:image" content="https://bsg-band.github.io/icono-512.png?v=2"><meta property="og:title" content="BSG Band"><meta property="og:description" content="Instala la app en tu celular.">
+<link rel="manifest" href="manifest.webmanifest?v=2">
+<link rel="icon" href="pestana.png?v=2"><link rel="apple-touch-icon" href="icono-180.png?v=2">
 <style>
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;min-height:100vh;min-height:100dvh;background:linear-gradient(180deg,#0a0c0f 0,#0b1c26 40%,#0a4a66 72%,#1484b0 92%,#28b4e8 100%) fixed;color:#f4f9fc;font:17px/1.5 system-ui,sans-serif;display:grid;align-content:center;justify-items:center;gap:22px;padding:32px 20px}
@@ -31,13 +31,13 @@ p{margin:8px 0 0}#guia>p{text-align:center;color:#aab8c0}ol{margin:0;padding-lef
 </style>
 </head>
 <body>
-<img class="logo" src="icono-512.png" width="512" height="512" alt="">
+<img class="logo" src="icono-512.png?v=2" width="512" height="512" alt="">
 <main>
   <h1>BSG Band</h1>
   <div id="guia">
     <p>Pon la app en la pantalla de tu celular.</p>
     <section id="iphone"><h2>En iPhone</h2><ol><li>Abre esta página en <strong>Safari</strong>.</li><li>Toca <strong>Compartir</strong>, el cuadro con la flecha hacia arriba.</li><li>Toca <strong>Agregar a inicio</strong> y luego <strong>Agregar</strong>.</li></ol></section>
-    <section id="android"><h2>En Android</h2><a class="b" style="margin-top:10px" href="bsg-band.apk" download>Descargar la app (APK)</a><ol style="margin-top:14px"><li>Cuando termine de bajar, ábrela desde las <strong>descargas</strong>.</li><li>Si el teléfono lo pide, permite <strong>instalar apps de esta fuente</strong>. Es normal: la app no viene de Play Store.</li><li>Toca <strong>Instalar</strong> y luego <strong>Abrir</strong>.</li></ol></section>
+    <section id="android"><h2>En Android</h2><a class="b" style="margin-top:10px" href="bsg-band.apk?v=2" download="BSG-Band-1.1.apk">Descargar la app (APK)</a><ol style="margin-top:14px"><li>Cuando termine de bajar, ábrela desde las <strong>descargas</strong>. Se llama <strong>BSG-Band-1.1</strong>.</li><li>Si el teléfono lo pide, permite <strong>instalar apps de esta fuente</strong>. Es normal: la app no viene de Play Store.</li><li>Toca <strong>Instalar</strong> y luego <strong>Abrir</strong>.</li></ol></section>
   </div>
   <button class="b dos" id="instalar" hidden>Instalar desde Chrome, sin APK</button>
   <a class="b" id="abrir" href="https://script.google.com/macros/s/AKfycbx-wPj-IA6IqdbTGhgEfy17LTGWrCKRIHj2AQSTxmf7Grn7E5lWtbR93VuaLsWO9V4Q/exec">Abrir la app</a>
@@ -54,7 +54,7 @@ if (puesta || !(ios || android)) app(); else $('abrir').classList.add('dos');
 function app() {
   const url = $('abrir').href;
   document.body.className = 'app';
-  document.body.innerHTML = '<div id="franja"></div><div id="carga" role="status"><img class="logo" src="icono-512.png" width="512" height="512" alt=""><div class="gira"></div><p id="dice">Abriendo la app…</p><button class="b dos" id="otra" hidden>Intentar de nuevo</button></div>';
+  document.body.innerHTML = '<div id="franja"></div><div id="carga" role="status"><img class="logo" src="icono-512.png?v=2" width="512" height="512" alt=""><div class="gira"></div><p id="dice">Abriendo la app…</p><button class="b dos" id="otra" hidden>Intentar de nuevo</button></div>';
   $('otra').onclick = () => location.reload();
   const falla = t => { $('dice').textContent = t; $('otra').hidden = false; document.querySelector('.gira').hidden = true; };
   if (!navigator.onLine) { addEventListener('online', () => location.reload()); return falla('No hay internet. Revisa tu conexión.'); }
