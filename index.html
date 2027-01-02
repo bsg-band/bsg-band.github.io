@@ -42,9 +42,9 @@ dialog{background:linear-gradient(115deg,#fff0 52%,#ffffff17 60%,#fff0 70%),line
   <div id="guia">
     <p>Pon la app en la pantalla de tu celular.</p>
     <section id="iphone"><h2>En iPhone</h2><ol><li>Abre esta página en <strong>Safari</strong>.</li><li>Toca <strong>Compartir</strong>, el cuadro con la flecha hacia arriba.</li><li>Toca <strong>Agregar a inicio</strong> y luego <strong>Agregar</strong>.</li></ol></section>
-    <section id="android"><h2>En Android</h2><a class="b" style="margin-top:10px" href="bsg-band.apk?v=2" download="BSG-Band-1.1.apk">Descargar la app (APK)</a><ol style="margin-top:14px"><li>Cuando termine de bajar, ábrela desde las <strong>descargas</strong>. Se llama <strong>BSG-Band-1.1</strong>.</li><li>Si el teléfono lo pide, permite <strong>instalar apps de esta fuente</strong>. Es normal: la app no viene de Play Store.</li><li>Toca <strong>Instalar</strong> y luego <strong>Abrir</strong>.</li></ol></section>
+    <section id="android"><h2>En Android</h2><a class="b" style="margin-top:10px" href="bsg-band.apk?v=2" download="BSG-Band-1.1.apk">Descargar la app</a><ol style="margin-top:14px"><li>Cuando termine de bajar, ábrela desde las <strong>descargas</strong>. Se llama <strong>BSG-Band-1.1</strong>.</li><li>Si el teléfono lo pide, permite <strong>instalar apps de esta fuente</strong>. Es normal: la app no viene de Play Store.</li><li>Toca <strong>Instalar</strong> y luego <strong>Abrir</strong>.</li></ol></section>
   </div>
-  <button class="b dos" id="instalar" hidden>Instalar desde Chrome, sin APK</button>
+  <button class="b dos" id="instalar" hidden>Instalar desde Chrome</button>
   <a class="b" id="abrir" href="https://script.google.com/macros/s/AKfycbx-wPj-IA6IqdbTGhgEfy17LTGWrCKRIHj2AQSTxmf7Grn7E5lWtbR93VuaLsWO9V4Q/exec">Abrir la app</a>
 </main>
 <script>
@@ -79,7 +79,7 @@ function app() {
 function ofrece() {
   const hoy = new Date().toDateString(); try { if (localStorage.getItem('sin-barra') === hoy) return; } catch { }
   const b = document.createElement('div'), d = document.createElement('dialog'); b.id = 'barra'; b.innerHTML = '<span>BSG Band</span><button id="bajar">Descargar la app</button><button id="quita" aria-label="Quitar esta barra">×</button>';
-  d.setAttribute('aria-labelledby', 'como'); d.innerHTML = '<img class="sello" src="icono-512.png?v=2" width="512" height="512" alt="" style="width:96px;border-radius:22px"><h2 id="como">Descarga BSG Band</h2><p>Con la cámara de tu celular, apunta a este código y sigue los pasos.</p><img class="qr" src="qr.svg" width="190" height="190" alt="Código para abrir bsg-band.github.io en el celular"><p>bsg-band.github.io</p><button class="b" id="aqui" hidden>Instalar en este computador</button><a class="b" href="bsg-band.apk?v=2" download="BSG-Band-1.1.apk">Bajar el archivo para Android (APK)</a><button class="b dos" id="cierra">Cerrar</button>';
+  d.setAttribute('aria-labelledby', 'como'); d.innerHTML = '<img class="sello" src="icono-512.png?v=2" width="512" height="512" alt="" style="width:96px;border-radius:22px"><h2 id="como">Descarga BSG Band</h2><p>Con la cámara de tu celular, apunta a este código y sigue los pasos.</p><img class="qr" src="qr.svg" width="190" height="190" alt="Código para abrir bsg-band.github.io en el celular"><p>bsg-band.github.io</p><button class="b" id="aqui" hidden>Instalar en este computador</button><a class="b" href="bsg-band.apk?v=2" download="BSG-Band-1.1.apk">Descargar la app para Android</a><button class="b dos" id="cierra">Cerrar</button>';
   document.body.append(b, d); document.body.classList.add('con'); $('bajar').onclick = () => { $('aqui').hidden = !pide; d.showModal(); }; $('cierra').onclick = () => d.close(); d.onclick = e => { if (e.target === d) d.close(); };
   $('aqui').onclick = async () => { if (!pide) return; pide.prompt(); await pide.userChoice; pide = null; $('aqui').hidden = true; };
   $('quita').onclick = () => { b.remove(); document.body.classList.remove('con'); try { localStorage.setItem('sin-barra', hoy); } catch { } };
