@@ -28,6 +28,10 @@ p{margin:8px 0 0}#guia>p{text-align:center;color:#aab8c0}ol{margin:0;padding-lef
 #carga{position:fixed;inset:0;display:grid;align-content:center;justify-items:center;gap:26px;padding:24px;text-align:center;background:#0a0c0f;color:#f4f9fc;transition:opacity .3s}
 #carga.fin{opacity:0;pointer-events:none}#carga p{margin:0;max-width:300px}#carga .b{width:auto;margin:0;padding-inline:26px}
 .gira{width:34px;height:34px;border-radius:50%;border:4px solid #ffffff33;border-top-color:#1fa8dc;animation:g 1s linear infinite}@keyframes g{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){.gira{animation-duration:4s}}
+/* En un computador: una barra con el botón para descargar la app */
+#barra{position:fixed;inset:0 0 auto;height:48px;z-index:2;display:flex;align-items:center;gap:12px;padding:0 8px 0 18px;background:#14181d;color:#f4f9fc;font-size:15px}#barra span{margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#barra button{border:0;border-radius:9px;min-height:36px;padding:0 16px;font:700 15px/1 system-ui,sans-serif;cursor:pointer;white-space:nowrap}#bajar{background:#fff;color:#14181d}#barra #quita{background:none;color:inherit;padding:0 12px;font-size:22px}#barra :focus-visible{outline-color:#fff}.con #marco{top:48px;height:calc(100% - 48px)}
+dialog{border:0;border-radius:18px;padding:26px 24px;width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 32px);color:#20141a;background:#fff;text-align:left}dialog::backdrop{background:#000a}dialog h2:first-child{font-size:23px;margin:0}dialog img{display:block;width:190px;height:190px;margin:14px auto 0}dialog .b{background:#1fa8dc;color:#06151d}dialog .b.dos{background:#fff;color:#20141a;border:1.5px solid #ccd2d8;margin-top:10px}
 </style>
 </head>
 <body>
@@ -62,6 +66,7 @@ function app() {
   const tarda = setTimeout(() => falla('Está tardando más de lo normal.'), 25000);
   m.onload = () => { clearTimeout(tarda); setTimeout(() => $('carga').classList.add('fin'), 400); };
   document.body.prepend(m);
+  if (!puesta) ofrece();
   // La app avisa cuando hay una versión nueva. Como mucho una vez cada dos minutos, para no quedarse recargando.
   addEventListener('message', e => {
     if (e.data !== 'band-version-nueva' || !/^https:\/\/([a-z0-9-]+\.)*(script\.google\.com|googleusercontent\.com)$/.test(e.origin)) return;
@@ -69,9 +74,18 @@ function app() {
     sessionStorage.setItem('recarga', Date.now()); location.reload();
   });
 }
+/* El botón para descargar, cuando la app se ve en un computador. Quien cierra la barra no la vuelve a ver ese día. */
+function ofrece() {
+  const hoy = new Date().toDateString(); try { if (localStorage.getItem('sin-barra') === hoy) return; } catch { }
+  const b = document.createElement('div'), d = document.createElement('dialog'); b.id = 'barra'; b.innerHTML = '<span>BSG Band</span><button id="bajar">Descargar la app</button><button id="quita" aria-label="Quitar esta barra">×</button>';
+  d.setAttribute('aria-labelledby', 'como'); d.innerHTML = '<h2 id="como">Descarga BSG Band</h2><p>Con la cámara de tu celular, apunta a este código y sigue los pasos.</p><img src="qr.svg" width="190" height="190" alt="Código para abrir bsg-band.github.io en el celular"><p style="text-align:center">bsg-band.github.io</p><button class="b" id="aqui" hidden>Instalar en este computador</button><a class="b" href="bsg-band.apk?v=2" download="BSG-Band-1.1.apk">Bajar el archivo para Android (APK)</a><button class="b dos" id="cierra">Cerrar</button>';
+  document.body.append(b, d); document.body.classList.add('con'); $('bajar').onclick = () => { $('aqui').hidden = !pide; d.showModal(); }; $('cierra').onclick = () => d.close(); d.onclick = e => { if (e.target === d) d.close(); };
+  $('aqui').onclick = async () => { if (!pide) return; pide.prompt(); await pide.userChoice; pide = null; $('aqui').hidden = true; };
+  $('quita').onclick = () => { b.remove(); document.body.classList.remove('con'); try { localStorage.setItem('sin-barra', hoy); } catch { } };
+}
 // En Android, Chrome permite instalar con un solo toque.
-let pide;
-if ($('instalar')) addEventListener('beforeinstallprompt', e => { e.preventDefault(); pide = e; $('instalar').hidden = false; });
+var pide;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); pide = e; if ($('instalar')) $('instalar').hidden = false; if ($('aqui')) $('aqui').hidden = false; });
 if ($('instalar')) $('instalar').onclick = async () => { if (!pide) return; pide.prompt(); await pide.userChoice; pide = null; $('instalar').hidden = true; };
 </script>
 </body>
