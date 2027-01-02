@@ -28,9 +28,7 @@ p{margin:8px 0 0}#guia>p{text-align:center;color:#aab8c0}ol{margin:0;padding-lef
 #carga{position:fixed;inset:0;display:grid;align-content:center;justify-items:center;gap:26px;padding:24px;text-align:center;background:#0a0c0f;color:#f4f9fc;transition:opacity .3s}
 #carga.fin{opacity:0;pointer-events:none}#carga p{margin:0;max-width:300px}#carga .b{width:auto;margin:0;padding-inline:26px}
 .gira{width:34px;height:34px;border-radius:50%;border:4px solid #ffffff33;border-top-color:#1fa8dc;animation:g 1s linear infinite}@keyframes g{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){.gira{animation-duration:4s}}
-/* En un computador: una barra con el botón para descargar la app */
-#barra{position:fixed;inset:0 0 auto;height:48px;z-index:2;display:flex;align-items:center;gap:12px;padding:0 8px 0 18px;background:#14181d;color:#f4f9fc;font-size:15px}#barra span{margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#barra button{border:0;border-radius:9px;min-height:36px;padding:0 16px;font:700 15px/1 system-ui,sans-serif;cursor:pointer;white-space:nowrap}#bajar{background:#fff;color:#14181d}#barra #quita{background:none;color:inherit;padding:0 12px;font-size:22px}#barra :focus-visible{outline-color:#fff}.con #marco{top:48px;height:calc(100% - 48px)}
+/* La ventana para descargar la app, en un computador */
 dialog{border:0;border-radius:18px;padding:26px 24px;width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 32px);color:#20141a;background:#fff;text-align:left}dialog::backdrop{background:#000a}dialog h2:first-of-type{font-size:23px;margin:0}dialog img{display:block;width:190px;height:190px;margin:14px auto 0}dialog .sello{height:auto;margin:0 auto 12px;box-shadow:none}dialog h2,dialog p{text-align:center}dialog .qr{background:#fff;padding:8px;border-radius:16px;width:196px;height:196px}dialog :focus-visible{outline-color:currentColor}
 dialog{background:linear-gradient(115deg,#fff0 52%,#ffffff17 60%,#fff0 70%),linear-gradient(#0a0c0f 20%,#0b3347 70%,#1b94c8 125%);color:#f4f9fc;border:1px solid #1fa8dc66}dialog .b{background:linear-gradient(90deg,#3cc3f2,#1f9ad4);color:#06151d;border-radius:99px}dialog .b.dos{background:#232b31;color:#f4f9fc;border:0;margin-top:10px}
 </style>
@@ -75,14 +73,17 @@ function app() {
     sessionStorage.setItem('recarga', Date.now()); location.reload();
   });
 }
-/* El botón para descargar, cuando la app se ve en un computador. Quien cierra la barra no la vuelve a ver ese día. */
+/* Descargar la app desde un computador: el botón está dentro de la app, que avisa por mensaje; la ventana se abre aquí. */
 function ofrece() {
-  const hoy = new Date().toDateString(); try { if (localStorage.getItem('sin-barra') === hoy) return; } catch { }
-  const b = document.createElement('div'), d = document.createElement('dialog'); b.id = 'barra'; b.innerHTML = '<span>BSG Band</span><button id="bajar">Descargar la app</button><button id="quita" aria-label="Quitar esta barra">×</button>';
+  const d = document.createElement('dialog');
   d.setAttribute('aria-labelledby', 'como'); d.innerHTML = '<img class="sello" src="icono-512.png?v=2" width="512" height="512" alt="" style="width:96px;border-radius:22px"><h2 id="como">Descarga BSG Band</h2><p>Con la cámara de tu celular, apunta a este código y sigue los pasos.</p><img class="qr" src="qr.svg" width="190" height="190" alt="Código para abrir bsg-band.github.io en el celular"><p>bsg-band.github.io</p><button class="b" id="aqui" hidden>Instalar en este computador</button><a class="b" href="bsg-band.apk?v=2" download="BSG-Band-1.1.apk">Descargar la app para Android</a><button class="b dos" id="cierra">Cerrar</button>';
-  document.body.append(b, d); document.body.classList.add('con'); $('bajar').onclick = () => { $('aqui').hidden = !pide; d.showModal(); }; $('cierra').onclick = () => d.close(); d.onclick = e => { if (e.target === d) d.close(); };
+  document.body.append(d); $('cierra').onclick = () => d.close(); d.onclick = e => { if (e.target === d) d.close(); };
   $('aqui').onclick = async () => { if (!pide) return; pide.prompt(); await pide.userChoice; pide = null; $('aqui').hidden = true; };
-  $('quita').onclick = () => { b.remove(); document.body.classList.remove('con'); try { localStorage.setItem('sin-barra', hoy); } catch { } };
+  addEventListener('message', e => {
+    if (!/^https:\/\/([a-z0-9-]+\.)*(script\.google\.com|googleusercontent\.com)$/.test(e.origin)) return;
+    if (e.data === 'descarga-hay') e.source.postMessage('descarga-si', e.origin);
+    if (e.data === 'descarga-abre' && !d.open) { $('aqui').hidden = !pide; d.showModal(); }
+  });
 }
 // En Android, Chrome permite instalar con un solo toque.
 var pide;
